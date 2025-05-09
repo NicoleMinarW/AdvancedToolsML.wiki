@@ -1,48 +1,40 @@
-Introduction
+# 1. Introduction
 
-1.1. Background
 Machine Learning has become a popular field in technology. The implementation of Machine Learning in problem solving is widely used, from simple problems like avoiding collisions, path finding, and navigation. These implementations help contribute in real life scenarios such as smart cars that can detect objects and avoid them. There are many algorithms that are used in Reinforcement Learning ML, such as Proximal Policy Optimization (PPO) and Soft Actor-Critic (SAC). 
 
-1.2. Objective
 Using Unity and ML-Agent, we can implement Reinforcement Learning Algorithms. Specifically in this project, they will be trained on a simple obstacle course with three possible actions: move right, jump, and squish. I aim to compare Proximal Policy Optimization (PPO) and Soft Actor-Critic (SAC), using ML-Agents in Unity in learning to navigate a simple obstacle course. The aim is to find which algorithm is more suitable in a situation like an obstacle course.
 
-1.3. Scope
 Focus: Navigation of a simple obstacle course.
 Metrics: Cumulative reward and Loss Functions.
 Limitations: Project timespan and hardware limitations.
 Tools: Unity 2d, ML-Agents Toolkit, c# scripting, and python for data plotting. 
 
-Literature review
-2.1 Overview of Reinforcement Learning Models
+# 2. Literature review
 Reinforcement learning in ML is a type of machine learning that allows the agent to make decisions by itself, it is given rewards as feedback whether the result is something good or something that it shouldn’t do (Sutton & Barto, 2018). With every feedback reward, it updates its policy to improve future decisions. There are generally two types of reinforcement learning, discrete and continuous. Discrete approach provides the agent with a finite set of possible actions, such as “Move right”, “Jump”, “Squish”, “Stay”. For continuous, the agent is allowed to choose between a range of real values, such as -1.0 to 1.0. Usually it can correspond to how much, how fast, and or how high an agent moves. 
 ML-Agents provides built-in PPO and SAC as the reinforcement algorithms. PPO can be used in both discrete and continuous environments while SAC is designed for continuous action spaces. However, newer versions of SAC are being adapted for discrete. 
 
-2.2 Justification of chosen Reinforcement Learning Models
 PPO is a simple and stable algorithm, it is widely used as a baseline model due to its reliability. A study by Meyer et al. (2021) used PPO to navigate simulated parts in maritime environments. It shows positive results in navigating through collisions and path finding. PPO also works well in both continuous and discrete situations, making it a flexible model to use.
 SAC, on the other hand, excels in situations where continuous control and exploration is the main goal. SAC uses reward maximization and entrophy in order to encourage exploring new strategies. Meyer et al. (2021) also used SAC to compare with PPO. SAC’s ability to explore was helpful in some situations. However, SAC in the navigation setting caused it to stop when faced with obstacles and find less optimal paths instead. 
 In short, PPO is a great model with stability and SAC is suited to environments that need exploration.
 
 
-Tools, Technologies, and Techniques
-3.1 Tools
+# 3. Tools, Technologies, and Techniques
 Unity, Unity scripting, ML-Agent toolkit, python virtual environment, and python pyplot were used for this research. Unity and Unity scripting was used to create the environment and decisions for the agents. ML-Agent toolkit provided the algorithms needed to train the agent. Training was done in a python virtual environment for consistency and efficiency. Python code and tensorflow were used to visualize the results of the models.
 
-3.2 Overview of Reinforcement Learning Algorithms
-3.2.1 Proximal Policy Optimization (PPO)
+a. Proximal Policy Optimization (PPO)
 PPO is a policy-gradient method of reinforcement learning. It smooths out the policy changes by restricting how much it can change, making the learning more stable (Schulman et al., 2017). PPO can be used for both continuous and discrete situations which are both used in this research. 
 The training process begins with collecting data by running the current policy through multiple episodes. The algorithm then computes Generalized Advantage Estimation (GAE), which estimates how much better or worse an action was compared to the expected value of the state. This advantage estimate guides how much each action should be reinforced or discouraged.
 Next, PPO optimizes the policy using a clipped surrogate objective, which limits the size of policy updates to prevent the policy from changing too drastically. This clipping mechanism ensures more stable learning and avoids overly large gradient steps that could degrade performance.
 Schulman’s paper detailed that they used multiple epochs per batch of data and there are optimization steps, making the PPO algorithm have a aBig O notation of O(NxExP), which represents the number of timesteps x number of epochs x cost of neural net update. 
-````
-3.2.2 Soft Actor-Critic (SAC)
+b. SAC (Soft Actor-Critic)
 SAC (Soft Actor-Critic) is an off-policy reinforcement learning algorithm designed for continuous action spaces. It is based on the maximum entropy framework, meaning it not only learns to maximize rewards but also encourages the policy to remain uncertain (i.e., exploratory) by maximizing entropy (Haarnoja et al., 2018). This leads to more robust and stable learning, especially in complex environments with continuous controls.
 SAC learns three main components: a soft Q-function, a value function, and a stochastic policy. The Q-function learns to estimate the expected return including an entropy term, while the policy is optimized to both follow the Q-values and maximize entropy. A temperature parameter 𝛼 controls how much exploration is encouraged.
 In each iteration, SAC samples batches from a replay buffer (off-policy), computes soft Bellman backups for the Q-values, and updates the actor to maximize both reward and entropy. The critic is trained using mean squared error on the soft Q-targets, and the actor is trained using the policy gradient derived from the Q-function and entropy term.
 SAC's complexity is typically written as O(NxU), where N is the number of sampled transitions and U is the cost of neural network updates for both the actor and critics. Since SAC involves updating two Q-functions, a policy, and sometimes a temperature parameter, the cost per step is higher than PPO, but it benefits from greater sample efficiency due to its off-policy nature.
 
 
-Methodology 
-4.1 Prototypes and experimental setups
+# 4. Results and Analysis 
+a. Prototypes and experimental setups
 Throughout the development of this project, several prototypes were created to balance the complexity of the obstacle course and the reward-punishment system.
 Version 1.0
 The Obstacle course was overly complex, it included gaps that the agent can fall into, jumps and ducks that were near each other. The rewards were only given when the agent reached the Goal at the end of the course (+2f) and the agent was given a penalty (-1f)  and end the episode if they hit an obstacle. 
@@ -64,7 +56,7 @@ Final Version and training
 
 The final version was adapted from version 2.0, the only adjustments made were the rewards and punishments. 
 
-The final obstacle course can be seen above, the agent is a black cube, red objects are obstacles, the white capsules are the checkpoints, and the green diamond is the goal. There are good combinations of jump to duck, duck to jump, jump to jump, and duck to duck obstacles. Different combinations allow more challenges for the Agents to overcome as it needs to learn to adapt to various situations. 
+The final obstacle course can be seen above, the agent is a black cube, red objects are obstacles, the white capsules are the checkpoints, and the green diamond is the goal. There are good combinations of jump to duck, duck to jump, jump to jump, and duck to duck obstacles. Different combinations allow more challenges for the Agents to overcome as it needs to learn to adapt to various situations.
 
 The final rewards are given out to the Agent as follows;
 Hitting an Obstacle deducts 2f,
@@ -88,7 +80,7 @@ Three Algorithms are trained in the obstacle course, Discrete PPO, Continuous PP
 
 Data are visualized using python script in .ipynb using numpy and matplotlib.pyplot libraries.
 
-5. Results and Analysis
+# 5. Results and Analysis
 	The final models used for this analysis are PPOv5p1 for Discrete PPO, PPOContinuous for Continuous PPO, and SACtestHeadless for SAC. 
 5.1 Cumulative Rewards
 ![image](https://github.com/user-attachments/assets/17821de6-be21-430e-936a-dced6557c200)
@@ -165,7 +157,7 @@ Fig 9c. Training Time Between 1e6 and 1.5e6 for Discrete PPO (training started a
 When training the agents, there is a noticeable difference of time and resources needed. Discrete PPO is the fastest to finish training out of the other algorithms, it takes roughly 5 hours to finish 1.5 million steps. Continuous PPO is slightly faster, around 4 hours. However, SAC takes a long time to finish 1.5 million steps, approximately 25 hours of training time was needed. 
 
 
-6. Conclusions
+# 6. Conclusions
 SAC performs exceptionally better than both PPO models. It managed to be able to learn effectively in the number of maximum steps given. Its nature of storing its experiences in replay buffers are key in the training. However this makes the training significantly slower compared to PPO. While PPO was faster, it was worse in performance. However, if the metrics were time duration of training instead of maximum steps, then PPO might result in better and more consistent results. Even with limitations of steps, time, and hardware, the results remain positive. All of the agents have shown varied but promising results. 
 
 Implementations of PPO and SAC as reinforcement learning algorithms have the potential to solve future problems. I believe that with more hyperparameter tunings and iterations, the agents are able to smoothly navigate through the obstacle course. More advanced environments, such as making the obstacles spawn randomly or randomizing the obstacle sizes, may result in a more robust and refined model.
