@@ -33,7 +33,7 @@ PPO is a policy-gradient method of reinforcement learning. It smooths out the po
 The training process begins with collecting data by running the current policy through multiple episodes. The algorithm then computes Generalized Advantage Estimation (GAE), which estimates how much better or worse an action was compared to the expected value of the state. This advantage estimate guides how much each action should be reinforced or discouraged.
 Next, PPO optimizes the policy using a clipped surrogate objective, which limits the size of policy updates to prevent the policy from changing too drastically. This clipping mechanism ensures more stable learning and avoids overly large gradient steps that could degrade performance.
 Schulman’s paper detailed that they used multiple epochs per batch of data and there are optimization steps, making the PPO algorithm have a aBig O notation of O(NxExP), which represents the number of timesteps x number of epochs x cost of neural net update. 
-
+````
 3.2.2 Soft Actor-Critic (SAC)
 SAC (Soft Actor-Critic) is an off-policy reinforcement learning algorithm designed for continuous action spaces. It is based on the maximum entropy framework, meaning it not only learns to maximize rewards but also encourages the policy to remain uncertain (i.e., exploratory) by maximizing entropy (Haarnoja et al., 2018). This leads to more robust and stable learning, especially in complex environments with continuous controls.
 SAC learns three main components: a soft Q-function, a value function, and a stochastic policy. The Q-function learns to estimate the expected return including an entropy term, while the policy is optimized to both follow the Q-values and maximize entropy. A temperature parameter 𝛼 controls how much exploration is encouraged.
@@ -60,7 +60,7 @@ I completely reworked the obstacle course. I made the distance between obstacles
 
 Final Version and training
 
-Fig 1. Final Obstacle Course
+![image](https://github.com/user-attachments/assets/0b31bd42-41f7-434e-9f39-e9e0f60aa665)
 
 The final version was adapted from version 2.0, the only adjustments made were the rewards and punishments. 
 
@@ -91,23 +91,26 @@ Data are visualized using python script in .ipynb using numpy and matplotlib.pyp
 5. Results and Analysis
 	The final models used for this analysis are PPOv5p1 for Discrete PPO, PPOContinuous for Continuous PPO, and SACtestHeadless for SAC. 
 5.1 Cumulative Rewards
-
+![image](https://github.com/user-attachments/assets/17821de6-be21-430e-936a-dced6557c200)
 Fig 2. Cumulative Results of all three models
 
 Above shows the Cumulative Rewards of all three algorithms. The most prominent trend is that SAC performs significantly better than both PPO. At the end of 1.5e6 steps, it reached a high 70 point reward and peaked at around 1.2e6th step in the mid 70s. SAC manages to reach the goal in 1.5e6 frequently, unlike the PPO algorithms. However, it is unreliable as it fluctuates often. 
 
 Both PPO Algorithms are not as successful as SAC. They start to struggle to obtain more rewards after a certain point. Discrete PPO performs better than PPO Continuous and manages to reach an average 20 rewards whereas Continuous PPO only managed half of it by the end of the training. 
-
+![image](https://github.com/user-attachments/assets/4a7503ca-5c63-423e-8217-d67b04dd15eb)
 Fig 3a. Histogram of Cumulative Result for Discrete PPO
 
+![image](https://github.com/user-attachments/assets/d6a1f220-bee8-4682-aedd-3d70f85d5576)
 Fig 3b. Histogram of Cumulative Result for Continuous PPO
 
+![image](https://github.com/user-attachments/assets/5ec7875b-ced4-4a3e-bdab-3d4c6256cda0)
 Fig 3c. Histogram of Cumulative Result for SAC
 
 Above visualizes the histogram of the cumulative rewards. We can also see where the obstacles are based on the peak reward. For discrete PPO, it shows that it passed the first three obstacles easily, then it starts to struggle at the next two obstacles before finishing training. Continuous PPO seems to struggle at the first obstacle all throughout training. It spent the first 4 thousand steps trying to pass the first obstacle. And it never seems to fully master the first obstacle as it still struggles throughout the rest of the steps. It is quite inconsistent, as it sometimes can go through to the seventh obstacle but most of the time hits an earlier obstacle. SAC shows the most progress. By the histogram we can see that it manages to master the previous obstacles and rarely makes mistakes in further episode iterations.  
 
 5.2 Distance Travelled
 
+![image](https://github.com/user-attachments/assets/12baaedd-c201-4cea-87d6-6a893a82e1eb)
 
 Fig 4. Average X Distance of all three models
 
@@ -115,18 +118,22 @@ The above graph shows the average x distance throughout training. SAC has the sh
 
 5.3 Policy and Value Loss
 
-
+![image](https://github.com/user-attachments/assets/c13b05ae-f1d0-4a61-a47a-45fca2ab8687)
 Fig 5a. Policy Loss of Discrete PPO
 
+![image](https://github.com/user-attachments/assets/926dd02f-bef9-4ff3-9c40-4384015ceb4f)
 Fig 5b. Value Loss of Discrete PPO
 
-
+![image](https://github.com/user-attachments/assets/729bef85-43bc-456b-a054-ab76c9824d5c)
 Fig 6a. Policy Loss of Continuous PPO
 
+![image](https://github.com/user-attachments/assets/627a6036-4ff9-4786-8840-43cf7d786756)
 Fig 6b. Value Loss of Continuous PPO
 
+![image](https://github.com/user-attachments/assets/f9de8c43-b36f-4526-9e16-035678ba542d)
 Fig 7a. Policy Loss of SAC
 
+![image](https://github.com/user-attachments/assets/be1a9534-6397-4dd6-b9bb-60b31aae81b9)
 Fig 7b. Value Loss of SAC
 
 Policy loss measures how much the updated policy deviates from the previous episode’s policy. Ideally, policy loss should start off high and decrease gradually, eventually becoming close to zero. Both PPOs have unstable policy loss, this isn’t necessarily bad, it might suggest that the PPOs are exploring which causes variance. Discrete PPO seems to have started to decrease, but then fluctuates again. SAC has the best policy loss, it indicates that the algorithm was able to learn confidently.
@@ -135,23 +142,24 @@ Value Loss measures how well the value function predicts the expected rewards, h
 
 5.4. Steps per episode
 
-
-
-
+![image](https://github.com/user-attachments/assets/d95ea3ed-a32b-4fec-97f0-ffe464b81195)
 Fig 8a. Episode Length of Discrete PPO
 
+![image](https://github.com/user-attachments/assets/5a06b412-049d-4779-b41a-0f1b57bda91e)
 Fig 8b. Episode Length of Continuous PPO
 
+![image](https://github.com/user-attachments/assets/9359c048-e6a8-4f0f-812b-422c86dd6ef7)
 Fig 8c. Episode Length of SAC
 Discrete PPO shows an increase of episode length, meaning it is surviving for longer in the obstacle course. It has also begun to even out which means it is stuck or has found the best path. In this case, it repeatedly hits a certain obstacle. For both continuous models, it starts off high as continuous models tend to explore more at the beginning of training before learning the best route. This can be seen for SAC, as it gradually lowers and then comes back up due to the length of the obstacle course, and eventually it flattens out. However, for the case of the Continuous PPO, It seems like it remains low, possibly because it hasn’t had enough time in learning yet. 
 
 5.5 Time Taken for Training
-
-
+![image](https://github.com/user-attachments/assets/e7dd1dfd-f43c-4c5e-8820-f1baac4d6439)
 Fig 9a. Training Time between 1e6 steps to 1.5e6 steps for SAC (resumed training)
 
+![image](https://github.com/user-attachments/assets/270dc03d-88ca-4c78-9a9a-9f2b0489c7aa)
 Fig 9b. Training Time between 1e6 steps to 1.5e6 steps for Continuous PPO (resumed training)
 
+![image](https://github.com/user-attachments/assets/8c4e4bd5-9995-497e-b3fd-d7f847a32e7b)
 Fig 9c. Training Time Between 1e6 and 1.5e6 for Discrete PPO (training started at step 1)
 
 When training the agents, there is a noticeable difference of time and resources needed. Discrete PPO is the fastest to finish training out of the other algorithms, it takes roughly 5 hours to finish 1.5 million steps. Continuous PPO is slightly faster, around 4 hours. However, SAC takes a long time to finish 1.5 million steps, approximately 25 hours of training time was needed. 
